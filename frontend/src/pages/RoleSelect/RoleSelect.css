@@ -1,0 +1,245 @@
+/* ═══════════════════════════════════════════
+   Role Selection Page
+   ═══════════════════════════════════════════ */
+.role-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.role-page__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+}
+
+.role-page__glow--1 {
+  width: 600px;
+  height: 600px;
+  background: rgba(59, 130, 246, 0.1);
+  top: -200px;
+  left: -100px;
+}
+
+.role-page__glow--2 {
+  width: 500px;
+  height: 500px;
+  background: rgba(139, 92, 246, 0.08);
+  bottom: -150px;
+  right: -80px;
+}
+
+/* ── Header ────────────────────────── */
+.role-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  width: 100%;
+}
+
+.role-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.role-header__icon {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 0 60px rgba(99, 102, 241, 0.3);
+  animation: float 5s ease-in-out infinite;
+}
+
+.role-header__title {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.role-header__accent {
+  background: linear-gradient(135deg, var(--primary-400), var(--accent-400), #06b6d4);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.role-header__subtitle {
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+}
+
+/* ── Cards Grid ────────────────────── */
+.role-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* ── Role Card ─────────────────────── */
+.role-card {
+  position: relative;
+  padding: 44px 36px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-primary);
+  transition: var(--transition-base);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.role-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.role-card__glow {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  filter: blur(80px);
+  top: -60px;
+  right: -60px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.role-card:hover .role-card__glow {
+  opacity: 1;
+}
+
+.role-card--student .role-card__glow {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.role-card--admin .role-card__glow {
+  background: rgba(139, 92, 246, 0.15);
+}
+
+.role-card--student:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.role-card--admin:hover {
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+/* ── Icon ──────────────────────────── */
+.role-card__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.role-card--student .role-card__icon {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--primary-400);
+}
+
+.role-card--admin .role-card__icon {
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--accent-400);
+}
+
+/* ── Text ──────────────────────────── */
+.role-card__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.role-card__desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* ── Features Pills ────────────────── */
+.role-card__features {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.role-card__feature {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ── Action Row ────────────────────── */
+.role-card__action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.role-card--student .role-card__action {
+  color: var(--primary-400);
+}
+
+.role-card--admin .role-card__action {
+  color: var(--accent-400);
+}
+
+.role-card:hover .role-card__action {
+  gap: 14px;
+}
+
+/* ═══════════════════════════════════════════
+   Responsive
+   ═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .role-cards {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .role-header__title {
+    font-size: 2rem;
+  }
+
+  .role-card {
+    padding: 32px 28px;
+  }
+}
